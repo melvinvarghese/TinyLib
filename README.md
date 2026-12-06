@@ -24,3 +24,5 @@ Open the local URL printed by Vite in a desktop or mobile browser. Click or tap 
 ## GitHub Pages Deployment
 
 `vite.config.ts` uses `base: './'`, so the contents of `dist/` can be deployed directly to GitHub Pages (at either a repository subpath or custom domain) without any external backend, database, or API keys.
+
+The workflow at `.github/workflows/pages.yml` runs `npm ci`, `npm test`, and `npm run build` on every push to `main` (or via manual `workflow_dispatch`) and deploys `dist/` using GitHub Actions. Set **Settings → Pages → Source** to **GitHub Actions** in your repository to publish it.
